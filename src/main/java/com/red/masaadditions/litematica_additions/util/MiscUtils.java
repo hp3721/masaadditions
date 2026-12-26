@@ -5,7 +5,7 @@ import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Util;
+import com.mojang.blaze3d.Blaze3D;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,7 +28,7 @@ public class MiscUtils {
     public static class ButtonListenerOpenFolder implements IButtonActionListener {
         @Override
         public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
-            Util.getPlatform().openPath(DataManager.getSchematicsBaseDirectory());
+            Blaze3D.openPath(DataManager.getSchematicsBaseDirectory());
         }
     }
 

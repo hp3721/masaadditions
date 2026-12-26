@@ -17,6 +17,29 @@ public class MixinWorldAccess {
         if (attribute != EnvironmentAttributes.SUN_ANGLE && attribute != EnvironmentAttributes.MOON_ANGLE && attribute != EnvironmentAttributes.STAR_ANGLE && attribute != EnvironmentAttributes.MOON_PHASE) {
             return original;
         }
-        return world -> FeatureToggleExtended.TWEAK_OVERRIDE_SKY_TIME.getBooleanValue() && Minecraft.getInstance().isSameThread() ? ConfigsExtended.Generic.SKY_TIME_OVERRIDE.getIntegerValue() : original.getTotalTicks(world);
+        return worldClock -> {
+            net.minecraft.world.clock.ClockInstance originalInstance = original.getInstance(worldClock);
+            return new net.minecraft.world.clock.ClockInstance() {
+                @Override
+                public long totalTicks() {
+                    return FeatureToggleExtended.TWEAK_OVERRIDE_SKY_TIME.getBooleanValue() && Minecraft.getInstance().isSameThread() ? ConfigsExtended.Generic.SKY_TIME_OVERRIDE.getIntegerValue() : originalInstance.totalTicks();
+                }
+
+                @Override
+                public float partialTick() {
+                    return originalInstance.partialTick();
+                }
+
+                @Override
+                public float rate() {
+                    return originalInstance.rate();
+                }
+
+                @Override
+                public boolean isPaused() {
+                    return originalInstance.isPaused();
+                }
+            };
+        };
     }
 }

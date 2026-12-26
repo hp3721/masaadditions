@@ -27,8 +27,8 @@ public class MixinParticleManager {
         }
     }
 
-    @Inject(method = "addBreakingBlockEffect", at = @At("HEAD"), cancellable = true)
-    private void onAddBlockDestroyEffects2(BlockPos pos, Direction direction, CallbackInfo ci) {
+    @Inject(method = "addBreakingParticles", at = @At("HEAD"), cancellable = true)
+    private void onAddBlockDestroyEffects2(BlockPos pos, Direction direction, BlockState state, CallbackInfo ci) {
         if (ConfigsExtended.Disable.DISABLE_BLOCK_ATTACKED_PARTICLES.getBooleanValue()) {
             ci.cancel();
         }

@@ -11,13 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DirtPathBlock;
 import net.minecraft.world.level.block.DragonEggBlock;
 import net.minecraft.world.level.block.GrassBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
@@ -72,15 +70,15 @@ public class MiscUtils {
     }
 
     public static boolean handleUseBed(Block block, ClientLevel world, BlockPos pos) {
-        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && world.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos).explodes();
+        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && world.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos).destroyOnUse();
     }
 
     public static boolean handleUseTools(Block block, Item heldItem) {
-        return (ConfigsExtended.Disable.DISABLE_FARMLAND_MAKING.getBooleanValue() && heldItem instanceof HoeItem && MiscUtils.isTillableBlock(block) || (ConfigsExtended.Disable.DISABLE_PATH_MAKING.getBooleanValue() && heldItem instanceof ShovelItem && block instanceof GrassBlock));
+        return (ConfigsExtended.Disable.DISABLE_FARMLAND_MAKING.getBooleanValue() && heldItem.builtInRegistryHolder().is(ItemTags.HOES) && MiscUtils.isTillableBlock(block) || (ConfigsExtended.Disable.DISABLE_PATH_MAKING.getBooleanValue() && heldItem.builtInRegistryHolder().is(ItemTags.SHOVELS) && block instanceof GrassBlock));
     }
 
     public static boolean isTillableBlock(Block block) {
-        return block instanceof GrassBlock || block instanceof DirtPathBlock || block == Blocks.DIRT;
+        return block instanceof GrassBlock || block == Blocks.DIRT_PATH || block == Blocks.DIRT;
     }
 
     public static int getSlotNumberForEquipmentSlot(EquipmentSlot type) {
