@@ -13,7 +13,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.PiglinEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.NameTagItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.message.ArgumentSignatureDataMap;
 import net.minecraft.network.message.LastSeenMessagesCollector;
 import net.minecraft.network.packet.Packet;
@@ -78,7 +78,7 @@ public class MixinClientPlayerInteractionManager {
                 return;
             }
 
-            if (piglinEntity.isBaby() || piglinEntity.getCustomName() != null || StreamSupport.stream(piglinEntity.getHandItems().spliterator(), false).noneMatch(itemStack -> itemStack.getItem() instanceof SwordItem)) {
+            if (piglinEntity.isBaby() || piglinEntity.getCustomName() != null || !piglinEntity.isHolding(stack -> stack.isIn(ItemTags.SWORDS))) {
                 cir.setReturnValue(ActionResult.PASS);
             }
         }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(AbstractHorseEntity.class)
 public class MixinHorseBaseEntity {
-    @Redirect(method = "getControllingPassenger()Lnet/minecraft/entity/LivingEntity;", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/passive/AbstractHorseEntity;isSaddled()Z"))
+    @Redirect(method = "getControllingPassenger()Lnet/minecraft/entity/LivingEntity;", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/passive/AbstractHorseEntity;hasSaddleEquipped()Z"))
     public boolean spoofIsSaddled(AbstractHorseEntity entity) {
         if (FeatureToggleExtended.TWEAK_LLAMA_STEERING.getBooleanValue() && (Object) this instanceof LlamaEntity)
         {
@@ -25,6 +25,6 @@ public class MixinHorseBaseEntity {
             }
         }
 
-        return entity.isSaddled();
+        return entity.hasSaddleEquipped();
     }
 }

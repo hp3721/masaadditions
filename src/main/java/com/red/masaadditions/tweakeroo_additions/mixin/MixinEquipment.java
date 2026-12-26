@@ -37,7 +37,7 @@ public abstract class MixinEquipment {
         int slot = MiscUtils.getSlotNumberForEquipmentSlot(equippableComponent.slot());
         if (slot < 0) return;
 
-        mc.interactionManager.clickSlot(user.playerScreenHandler.syncId, slot, user.getInventory().selectedSlot, SlotActionType.SWAP, user);
+        mc.interactionManager.clickSlot(user.playerScreenHandler.syncId, slot, user.getInventory().getSelectedSlot(), SlotActionType.SWAP, user);
         cir.setReturnValue(ActionResult.SUCCESS);
     }
 }
