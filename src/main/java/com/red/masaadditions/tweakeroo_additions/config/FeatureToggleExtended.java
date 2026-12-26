@@ -33,8 +33,9 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
     TWEAK_RESPAWN_ON_DEATH("tweakRespawnOnDeath", false, "", "Enables automatic respawning on death.\nThis feature is originally from UsefulMod by nessie.");
 
     private final String name;
-    private final String comment;
-    private final String prettyName;
+    private String comment;
+    private String prettyName;
+    private String translatedName;
     private final IKeybind keybind;
     private final boolean defaultValueBoolean;
     private final boolean singlePlayer;
@@ -101,6 +102,11 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
     }
 
     @Override
+    public String getTranslatedName() {
+        return this.translatedName != null ? this.translatedName : this.prettyName;
+    }
+
+    @Override
     public String getStringValue() {
         return String.valueOf(this.valueBoolean);
     }
@@ -112,6 +118,21 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
 
     @Override
     public void setValueFromString(String value) {
+    }
+
+    @Override
+    public void setPrettyName(String prettyName) {
+        this.prettyName = prettyName;
+    }
+
+    @Override
+    public void setTranslatedName(String translatedName) {
+        this.translatedName = translatedName;
+    }
+
+    @Override
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
     @Override
@@ -190,10 +211,10 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
             if (element.isJsonPrimitive()) {
                 this.valueBoolean = element.getAsBoolean();
             } else {
-                Tweakeroo.logger.warn("Failed to set config value for '{}' from the JSON element '{}'", this.getName(), element);
+                Tweakeroo.LOGGER.warn("Failed to set config value for '{}' from the JSON element '{}'", this.getName(), element);
             }
         } catch (Exception e) {
-            Tweakeroo.logger.warn("Failed to set config value for '{}' from the JSON element '{}'", this.getName(), element, e);
+            Tweakeroo.LOGGER.warn("Failed to set config value for '{}' from the JSON element '{}'", this.getName(), element, e);
         }
     }
 }

@@ -5,6 +5,7 @@ import com.red.masaadditions.tweakeroo_additions.util.MiscUtils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.*;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
@@ -26,7 +27,7 @@ public interface MixinEquipment {
             return;
         }
 
-        int slot = MiscUtils.getSlotNumberForEquipmentSlot(MobEntity.getPreferredEquipmentSlot(itemStack));
+        int slot = MiscUtils.getSlotNumberForEquipmentSlot(user.getPreferredEquipmentSlot(itemStack));
         if (slot < 0) return;
 
         mc.interactionManager.clickSlot(user.playerScreenHandler.syncId, slot, user.getInventory().selectedSlot, SlotActionType.SWAP, user);
