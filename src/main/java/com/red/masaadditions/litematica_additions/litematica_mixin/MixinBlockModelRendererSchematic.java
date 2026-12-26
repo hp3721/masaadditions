@@ -2,7 +2,7 @@ package com.red.masaadditions.litematica_additions.litematica_mixin;
 
 import com.red.masaadditions.litematica_additions.config.ConfigsExtended;
 import com.red.masaadditions.litematica_additions.util.MiscUtils;
-import fi.dy.masa.litematica.render.schematic.BlockModelRendererSchematic;
+import fi.dy.masa.litematica.render.schematic.block.BlockModelRendererSchematic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;

@@ -93,10 +93,10 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     }
 
     @Override
-    public void drawContents(GuiContext drawContext, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(drawContext, mouseX, mouseY, partialTicks);
+    public void drawContents(GuiContext drawContext) {
+        super.drawContents(drawContext);
 
-        this.textField.renderWrapper(drawContext, mouseX, mouseY, partialTicks);
+        this.textField.renderWrapper(drawContext.getGuiGraphics());
     }
 
     @Override

@@ -22,6 +22,7 @@
     "MixinClientPlayNetworkHandler",
     "MixinClientWorld",
     "MixinClientWorldAccessor",
+    "MixinCloudRenderer",
     "MixinHorseBaseEntity",
     "MixinInGameHud",
     "MixinItemFrameEntityRenderer",
@@ -39,8 +40,7 @@
     "MixinSlimeBlock",
     "MixinStuckArrowsFeatureRenderer",
     "MixinTitleScreen",
-    "MixinWorldAccess",
-    "MixinWorldRenderer"
+    "MixinWorldAccess"
   ],
   "injectors": {
     "defaultRequire": 1
