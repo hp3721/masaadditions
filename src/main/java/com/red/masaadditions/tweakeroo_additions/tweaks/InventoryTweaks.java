@@ -1,12 +1,11 @@
 package com.red.masaadditions.tweakeroo_additions.tweaks;
 
 import com.google.common.collect.Sets;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.util.Identifier;
-
 import java.util.List;
 import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 
 public class InventoryTweaks {
     private static final Set<Item> SWAP_ALMOST_BROKEN_TOOLS_WHITELIST = Sets.newIdentityHashSet();
@@ -27,7 +26,7 @@ public class InventoryTweaks {
             if (id == null) {
                 continue;
             }
-            Registries.ITEM.getOptionalValue(id).ifPresent(set::add);
+            BuiltInRegistries.ITEM.getOptional(id).ifPresent(set::add);
         }
     }
 

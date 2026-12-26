@@ -27,7 +27,7 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
 
         this.schematic = schematic;
 
-        this.textField = new GuiTextFieldGeneric(10, 32, 160, 20, this.textRenderer);
+        this.textField = new GuiTextFieldGeneric(10, 32, 160, 20, this.font);
         this.textField.setMaxLength(256);
         this.textField.setFocused(true);
     }
@@ -42,11 +42,11 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
         super.initGui();
 
         boolean focused = this.textField.isFocused();
-        String text = this.textField.getText();
-        int pos = this.textField.getCursor();
-        this.textField = new GuiTextFieldGeneric(10, 32, this.width - 196, 20, this.textRenderer);
-        this.textField.setText(text);
-        this.textField.setCursor(pos, false);
+        String text = this.textField.getValue();
+        int pos = this.textField.getCursorPosition();
+        this.textField = new GuiTextFieldGeneric(10, 32, this.width - 196, 20, this.font);
+        this.textField.setValue(text);
+        this.textField.moveCursorTo(pos, false);
         this.textField.setFocused(focused);
 
         WidgetFileBrowserBase.DirectoryEntry entry = this.getListWidget().getLastSelectedEntry();
@@ -68,12 +68,12 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
 
     protected void setTextFieldText(String text) {
         this.lastText = text;
-        this.textField.setText(text);
-        this.textField.setCursorToEnd(false);
+        this.textField.setValue(text);
+        this.textField.moveCursorToEnd(false);
     }
 
     protected String getTextFieldText() {
-        return this.textField.getText();
+        return this.textField.getValue();
     }
 
     protected abstract IButtonActionListener createButtonListener(GuiSchematicSaveBase.ButtonType type);
@@ -96,7 +96,7 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     public void drawContents(GuiContext drawContext, int mouseX, int mouseY, float partialTicks) {
         super.drawContents(drawContext, mouseX, mouseY, partialTicks);
 
-        this.textField.render(drawContext, mouseX, mouseY, partialTicks);
+        this.textField.renderWrapper(drawContext, mouseX, mouseY, partialTicks);
     }
 
     @Override
@@ -112,7 +112,7 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     }
 
     @Override
-    public boolean onMouseClicked(net.minecraft.client.gui.Click click, boolean consumed) {
+    public boolean onMouseClicked(net.minecraft.client.input.MouseButtonEvent click, boolean consumed) {
         if (this.textField.mouseClicked(click, consumed)) {
             return true;
         }
@@ -121,11 +121,11 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     }
 
     @Override
-    public boolean onKeyTyped(net.minecraft.client.input.KeyInput keyInput) {
+    public boolean onKeyTyped(net.minecraft.client.input.KeyEvent keyInput) {
         if (this.textField.keyPressed(keyInput)) {
             this.getListWidget().clearSelection();
             return true;
-        } else if (keyInput.getKeycode() == KeyCodes.KEY_TAB) {
+        } else if (keyInput.input() == KeyCodes.KEY_TAB) {
             this.textField.setFocused(!this.textField.isFocused());
             return true;
         }
@@ -134,7 +134,7 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     }
 
     @Override
-    public boolean onCharTyped(net.minecraft.client.input.CharInput charInput) {
+    public boolean onCharTyped(net.minecraft.client.input.CharacterEvent charInput) {
         if (this.textField.charTyped(charInput)) {
             this.getListWidget().clearSelection();
             return true;

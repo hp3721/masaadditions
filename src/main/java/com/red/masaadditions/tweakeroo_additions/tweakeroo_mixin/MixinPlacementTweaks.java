@@ -6,20 +6,20 @@ import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.tweakeroo.tweaks.PlacementTweaks;
 import fi.dy.masa.tweakeroo.util.InventoryUtils;
 import fi.dy.masa.tweakeroo.util.PlacementRestrictionMode;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.network.ClientPlayerInteractionManager;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.world.World;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,7 +38,7 @@ public class MixinPlacementTweaks {
     }
 
     @Inject(method = "canPlaceBlockIntoPosition", at = @At("HEAD"), cancellable = true)
-    private static void canPlaceBlockIntoPosition(World world, BlockPos pos, ItemPlacementContext useContext, CallbackInfoReturnable<Boolean> cir) {
+    private static void canPlaceBlockIntoPosition(Level world, BlockPos pos, BlockPlaceContext useContext, CallbackInfoReturnable<Boolean> cir) {
         if (ConfigsExtended.Disable.DISABLE_SNOW_LAYER_STACKING.getBooleanValue() && world.getBlockState(pos).getBlock().equals(Blocks.SNOW))
         {
             cir.setReturnValue(false);
@@ -46,32 +46,32 @@ public class MixinPlacementTweaks {
     }
 
     @Inject(method = "onProcessRightClickBlock", at = @At("HEAD"), cancellable = true)
-    private static void onProcessRightClickBlock(ClientPlayerInteractionManager controller, ClientPlayerEntity player, ClientWorld world, Hand hand, BlockHitResult hitResult, CallbackInfoReturnable<ActionResult> cir) {
+    private static void onProcessRightClickBlock(MultiPlayerGameMode controller, LocalPlayer player, ClientLevel world, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         Block block = world.getBlockState(hitResult.getBlockPos()).getBlock();
-        Item heldItem = player.getStackInHand(hand).getItem();
+        Item heldItem = player.getItemInHand(hand).getItem();
 
         if (MiscUtils.handleUseSnowLayer(block, player) || MiscUtils.handleUseDragonEgg(block, player) || MiscUtils.handleUseBed(block, world, hitResult.getBlockPos()) || MiscUtils.handleUseTools(block, heldItem)) {
-            cir.setReturnValue(ActionResult.PASS);
+            cir.setReturnValue(InteractionResult.PASS);
         }
     }
 
     @Inject(method = "onTick", at = @At("RETURN"))
     private static void onTick(CallbackInfo ci) {
-        MinecraftClient mc = MinecraftClient.getInstance();
+        Minecraft mc = Minecraft.getInstance();
 
         if (mc.player != null && ConfigsExtended.Generic.HAND_RESTOCK_CONTINUOUS.getBooleanValue() && GuiUtils.getCurrentScreen() == null) {
-            InventoryUtils.preRestockHand(mc.player, Hand.MAIN_HAND, true);
-            InventoryUtils.preRestockHand(mc.player, Hand.OFF_HAND, true);
+            InventoryUtils.preRestockHand(mc.player, InteractionHand.MAIN_HAND, true);
+            InventoryUtils.preRestockHand(mc.player, InteractionHand.OFF_HAND, true);
         }
     }
 
-    @Redirect(method = "isPositionAllowedByPlacementRestriction", at = @At(value = "INVOKE", target = "Lfi/dy/masa/tweakeroo/tweaks/PlacementTweaks;isPositionAllowedByRestrictions(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;ZLfi/dy/masa/tweakeroo/util/PlacementRestrictionMode;ZI)Z"), require = 1)
+    @Redirect(method = "isPositionAllowedByPlacementRestriction", at = @At(value = "INVOKE", target = "Lfi/dy/masa/tweakeroo/tweaks/PlacementTweaks;isPositionAllowedByRestrictions(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;ZLfi/dy/masa/tweakeroo/util/PlacementRestrictionMode;ZI)Z"), require = 1)
     private static boolean isPositionAllowedByPlacementRestriction(BlockPos pos, Direction side, BlockPos posFirst, Direction sideFirst, boolean restrictionEnabled, PlacementRestrictionMode mode, boolean gridEnabled, int gridSize)
     {
         return handleGridRestriction(pos, side, posFirst, sideFirst, restrictionEnabled, mode, gridEnabled, gridSize);
     }
 
-    @Redirect(method = "isPositionAllowedByBreakingRestriction", at = @At(value = "INVOKE", target = "Lfi/dy/masa/tweakeroo/tweaks/PlacementTweaks;isPositionAllowedByRestrictions(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Direction;ZLfi/dy/masa/tweakeroo/util/PlacementRestrictionMode;ZI)Z"), require = 1)
+    @Redirect(method = "isPositionAllowedByBreakingRestriction", at = @At(value = "INVOKE", target = "Lfi/dy/masa/tweakeroo/tweaks/PlacementTweaks;isPositionAllowedByRestrictions(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;ZLfi/dy/masa/tweakeroo/util/PlacementRestrictionMode;ZI)Z"), require = 1)
     private static boolean isPositionAllowedByBreakingRestriction(BlockPos pos, Direction side, BlockPos posFirst, Direction sideFirst, boolean restrictionEnabled, PlacementRestrictionMode mode, boolean gridEnabled, int gridSize)
     {
         return handleGridRestriction(pos, side, posFirst, sideFirst, restrictionEnabled, mode, gridEnabled, gridSize);

@@ -8,7 +8,7 @@ import com.red.masaadditions.tweakeroo_additions.util.Callbacks;
 import com.red.masaadditions.tweakeroo_additions.util.MiscUtils;
 import fi.dy.masa.malilib.hotkeys.IHotkeyCallback;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,14 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = fi.dy.masa.tweakeroo.config.Callbacks.class, remap = false)
 public abstract class MixinCallbacks {
     @Inject(method = "init", at = @At("RETURN"))
-    private static void init(MinecraftClient mc, CallbackInfo ci) {
+    private static void init(Minecraft mc, CallbackInfo ci) {
         final IHotkeyCallback callbackGeneric = new Callbacks.KeyCallbackHotkeysGeneric();
         HotkeysExtended.BLINK_DRIVE.getKeybind().setCallback(callbackGeneric);
         HotkeysExtended.BLINK_DRIVE_Y_LEVEL.getKeybind().setCallback(callbackGeneric);
         ConfigsExtended.Lists.PERIMETER_OUTLINE_BLOCKS_LIST.setValueChangeCallback((cfg) -> PlacementTweaks.setPerimeterOutlineBlocks(cfg.getStrings()));
-        ConfigsExtended.Disable.DISABLE_PLANT_BLOCK_MODEL_OFFSET.setValueChangeCallback((cfg) -> mc.worldRenderer.reload());
-        FeatureToggleExtended.TWEAK_OVERRIDE_WINDOW_TITLE.setValueChangeCallback((cfg) -> mc.updateWindowTitle());
-        ConfigsExtended.Generic.WINDOW_TITLE_OVERRIDE.setValueChangeCallback((cfg) -> mc.updateWindowTitle());
+        ConfigsExtended.Disable.DISABLE_PLANT_BLOCK_MODEL_OFFSET.setValueChangeCallback((cfg) -> mc.levelRenderer.allChanged());
+        FeatureToggleExtended.TWEAK_OVERRIDE_WINDOW_TITLE.setValueChangeCallback((cfg) -> mc.updateTitle());
+        ConfigsExtended.Generic.WINDOW_TITLE_OVERRIDE.setValueChangeCallback((cfg) -> mc.updateTitle());
         ConfigsExtended.Disable.DISABLE_HONEY_BLOCK_SLOWDOWN.setValueChangeCallback(new Callbacks.FeatureCallbackHoney(ConfigsExtended.Disable.DISABLE_HONEY_BLOCK_SLOWDOWN));
         ConfigsExtended.Disable.DISABLE_HONEY_BLOCK_JUMPING.setValueChangeCallback(new Callbacks.FeatureCallbackHoney(ConfigsExtended.Disable.DISABLE_HONEY_BLOCK_JUMPING));
         ConfigsExtended.Disable.DISABLE_FARMLAND_MAKING.setValueChangeCallback((cfg) -> FeatureToggle.TWEAK_FAST_RIGHT_CLICK.setBooleanValue(false));

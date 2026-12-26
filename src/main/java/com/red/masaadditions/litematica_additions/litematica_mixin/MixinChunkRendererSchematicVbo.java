@@ -1,5 +1,6 @@
 package com.red.masaadditions.litematica_additions.litematica_mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.red.masaadditions.litematica_additions.config.ConfigsExtended;
 import com.red.masaadditions.litematica_additions.util.MiscUtils;
 import fi.dy.masa.litematica.render.schematic.ChunkCacheSchematic;
@@ -7,14 +8,6 @@ import fi.dy.masa.litematica.render.schematic.ChunkMeshDataSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkRenderDataSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkRenderDispatcherBuffers;
 import fi.dy.masa.litematica.render.schematic.ChunkRendererSchematicVbo;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,16 +15,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Set;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 @Mixin(value = ChunkRendererSchematicVbo.class, remap = false)
 public class MixinChunkRendererSchematicVbo {
     @Shadow
     protected ChunkCacheSchematic schematicWorldView;
 
-    @Inject(method = "renderBlocksAndOverlay", at = @At("HEAD"), cancellable = true)
-    private void renderBlocksAndOverlay(BlockPos pos, ChunkRenderDataSchematic data, ChunkMeshDataSchematic meshData, ChunkRenderDispatcherBuffers buffers, Set<net.minecraft.client.render.BlockRenderLayer> usedLayers, Set<RenderLayer> renderedLayers, MatrixStack matrices, net.minecraft.client.render.chunk.ChunkOcclusionDataBuilder occlusionDataBuilder, CallbackInfo ci) {
-        ClientPlayerEntity player = MinecraftClient.getInstance().player;
-        ItemStack item = player != null ? player.getMainHandStack() : ItemStack.EMPTY;
+    @Inject(method = "renderBlocksAndOverlay(Lfi/dy/masa/litematica/render/schematic/BlockModelRendererSchematic;Lfi/dy/masa/litematica/render/schematic/FluidModelRendererSchematic;Lnet/minecraft/core/BlockPos;Lfi/dy/masa/litematica/render/schematic/ChunkRenderDataSchematic;Lfi/dy/masa/litematica/render/schematic/ChunkMeshDataSchematic;Lfi/dy/masa/litematica/render/schematic/ChunkRenderDispatcherBuffers;Lfi/dy/masa/litematica/render/schematic/IBlockOutputSchematic;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/chunk/VisGraph;)V", at = @At("HEAD"), cancellable = true)
+    private void renderBlocksAndOverlay(fi.dy.masa.litematica.render.schematic.BlockModelRendererSchematic blockModelRenderer, fi.dy.masa.litematica.render.schematic.FluidModelRendererSchematic fluidModelRenderer, BlockPos pos, ChunkRenderDataSchematic data, ChunkMeshDataSchematic meshData, ChunkRenderDispatcherBuffers buffers, fi.dy.masa.litematica.render.schematic.IBlockOutputSchematic blockOutput, net.minecraft.world.phys.Vec3 cameraPos, net.minecraft.client.renderer.chunk.VisGraph occlusionDataBuilder, CallbackInfo ci) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        ItemStack item = player != null ? player.getMainHandItem() : ItemStack.EMPTY;
         BlockState stateSchematic = this.schematicWorldView.getBlockState(pos);
         if (ConfigsExtended.Generic.RENDER_HELD_ITEM_ONLY.getBooleanValue() && MiscUtils.checkHeldItem(item, stateSchematic)) {
             ci.cancel();

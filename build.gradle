@@ -5,11 +5,11 @@ buildscript {
 }
 
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
-java.sourceCompatibility = java.targetCompatibility = JavaVersion.VERSION_21
+java.sourceCompatibility = java.targetCompatibility = JavaVersion.VERSION_25
 
 base.archivesName = project.archives_base_name
 version = "${project.mod_version}+mc${project.minecraft_version}"
@@ -30,17 +30,16 @@ loom {
 dependencies {
     //to change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     // compile "com.google.code.findbugs:jsr305:3+"
 
-    modImplementation "maven.modrinth:GcWjdA9I:${project.malilib_version_id}"
-    modImplementation "maven.modrinth:t5wuYk45:${project.tweakeroo_version_id}"
-    modImplementation "maven.modrinth:bEpr0Arc:${project.litematica_version_id}"
-    modImplementation "maven.modrinth:UMxybHE8:${project.minihud_version_id}"
+    implementation "maven.modrinth:GcWjdA9I:${project.malilib_version_id}"
+    implementation "maven.modrinth:t5wuYk45:${project.tweakeroo_version_id}"
+    implementation "maven.modrinth:bEpr0Arc:${project.litematica_version_id}"
+    implementation "maven.modrinth:UMxybHE8:${project.minihud_version_id}"
 
     // Fabric API. This is technically optional, but you probably want it anyway.
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // PSA: Some older mods, compiled on Loom 0.2.1, might have outdated Maven POMs.
     // You may need to force-disable transitiveness on them.

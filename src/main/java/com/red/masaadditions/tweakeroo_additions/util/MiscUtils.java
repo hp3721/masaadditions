@@ -1,44 +1,50 @@
 package com.red.masaadditions.tweakeroo_additions.util;
 
 import com.red.masaadditions.tweakeroo_additions.config.ConfigsExtended;
-import net.minecraft.block.*;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.option.GameOptions;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.particle.ParticleManager;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.HoeItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ShovelItem;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleEngine;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
-
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DirtPathBlock;
+import net.minecraft.world.level.block.DragonEggBlock;
+import net.minecraft.world.level.block.GrassBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 
 public class MiscUtils {
-    public static final ArrayList<KeyBinding> MOVEMENT_HOLD_KEYS = new ArrayList<>();
+    public static final ArrayList<KeyMapping> MOVEMENT_HOLD_KEYS = new ArrayList<>();
 
     public static void setMovementHoldKeys(boolean enabled) {
         if (!enabled) {
-            KeyBinding.updatePressedStates();
+            KeyMapping.setAll();
             return;
         }
 
         MOVEMENT_HOLD_KEYS.clear();
-        GameOptions options = MinecraftClient.getInstance().options;
-        KeyBinding[] movementKeys = { options.jumpKey, options.leftKey, options.rightKey, options.backKey, options.forwardKey };
-        for (KeyBinding movementKey : movementKeys) {
-            if (movementKey.isPressed()) {
+        Options options = Minecraft.getInstance().options;
+        KeyMapping[] movementKeys = { options.keyJump, options.keyLeft, options.keyRight, options.keyDown, options.keyUp };
+        for (KeyMapping movementKey : movementKeys) {
+            if (movementKey.isDown()) {
                 MOVEMENT_HOLD_KEYS.add(movementKey);
             }
         }
     }
 
     // From 1.12 Tweakeroo by Masa
-    public static void addCustomBlockBreakingParticles(ParticleManager manager, ClientWorld world, Random rand, BlockPos pos, BlockState state) {
+    public static void addCustomBlockBreakingParticles(ParticleEngine manager, ClientLevel world, RandomSource rand, BlockPos pos, BlockState state) {
         if (!state.isAir()) {
             int limit = ConfigsExtended.Generic.BLOCK_BREAKING_PARTICLE_LIMIT.getIntegerValue();
 
@@ -50,23 +56,23 @@ public class MiscUtils {
                 double speedY = (0.5 - rand.nextDouble());
                 double speedZ = (0.5 - rand.nextDouble());
 
-                manager.addParticle((new BlockDustParticleExt(world, x, y, z, speedX, speedY, speedZ, state, pos))
-                        .move((float) ConfigsExtended.Generic.BLOCK_BREAKING_PARTICLE_SPEED.getDoubleValue())
+                manager.add((new BlockDustParticleExt(world, x, y, z, speedX, speedY, speedZ, state, pos))
+                        .setPower((float) ConfigsExtended.Generic.BLOCK_BREAKING_PARTICLE_SPEED.getDoubleValue())
                         .scale((float) ConfigsExtended.Generic.BLOCK_BREAKING_PARTICLE_SCALE.getDoubleValue()));
             }
         }
     }
 
-    public static boolean handleUseSnowLayer(Block block, ClientPlayerEntity player) {
-        return ConfigsExtended.Disable.DISABLE_SNOW_LAYER_STACKING.getBooleanValue() && block instanceof SnowBlock;
+    public static boolean handleUseSnowLayer(Block block, LocalPlayer player) {
+        return ConfigsExtended.Disable.DISABLE_SNOW_LAYER_STACKING.getBooleanValue() && block instanceof SnowLayerBlock;
     }
 
-    public static boolean handleUseDragonEgg(Block block, ClientPlayerEntity player) {
-        return ConfigsExtended.Disable.DISABLE_DRAGON_EGG_TELEPORTING.getBooleanValue() && block instanceof DragonEggBlock && !player.isSneaking();
+    public static boolean handleUseDragonEgg(Block block, LocalPlayer player) {
+        return ConfigsExtended.Disable.DISABLE_DRAGON_EGG_TELEPORTING.getBooleanValue() && block instanceof DragonEggBlock && !player.isShiftKeyDown();
     }
 
-    public static boolean handleUseBed(Block block, ClientWorld world, BlockPos pos) {
-        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.BED_RULE_GAMEPLAY, pos).explodes();
+    public static boolean handleUseBed(Block block, ClientLevel world, BlockPos pos) {
+        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && world.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos).explodes();
     }
 
     public static boolean handleUseTools(Block block, Item heldItem) {
