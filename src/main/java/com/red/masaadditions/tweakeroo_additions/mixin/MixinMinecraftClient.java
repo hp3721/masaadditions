@@ -18,7 +18,7 @@ public class MixinMinecraftClient {
     @Inject(method = "handleKeybinds", at = @At("HEAD"))
     private void onProcessKeybindsPre(CallbackInfo ci)
     {
-        if (((Minecraft) (Object) this).screen == null)
+        if (((Minecraft) (Object) this).gui.screen() == null)
         {
             if (FeatureToggleExtended.TWEAK_MOVEMENT_HOLD.getBooleanValue())
             {
