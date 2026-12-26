@@ -18,7 +18,7 @@ public class MixinBlockItem {
         if (context == null) return null;
         boolean useReplacementMode = HotkeysExtended.REPLACEMENT_MODE.getKeybind().isKeybindHeld()
             && tweakermore_areWeThePlayer(context)
-            && (context.getPlayer().hasPermissionLevel(2) || MinecraftClient.getInstance().isInSingleplayer())
+            && (context.getPlayer().getPermissions().hasPermission(net.minecraft.command.DefaultPermissions.GAMEMASTERS) || MinecraftClient.getInstance().isInSingleplayer())
             && !context.canReplaceExisting();
         if (useReplacementMode) {
             ((MixinItemPlacementContextAccessor) context).setCanReplaceExisting(true);

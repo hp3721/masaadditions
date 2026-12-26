@@ -2,9 +2,10 @@ package com.red.masaadditions.litematica_additions.litematica_mixin;
 
 import com.red.masaadditions.litematica_additions.config.ConfigsExtended;
 import com.red.masaadditions.litematica_additions.util.MiscUtils;
-import fi.dy.masa.litematica.render.schematic.BufferAllocatorCache;
 import fi.dy.masa.litematica.render.schematic.ChunkCacheSchematic;
+import fi.dy.masa.litematica.render.schematic.ChunkMeshDataSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkRenderDataSchematic;
+import fi.dy.masa.litematica.render.schematic.ChunkRenderDispatcherBuffers;
 import fi.dy.masa.litematica.render.schematic.ChunkRendererSchematicVbo;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -28,7 +29,7 @@ public class MixinChunkRendererSchematicVbo {
     protected ChunkCacheSchematic schematicWorldView;
 
     @Inject(method = "renderBlocksAndOverlay", at = @At("HEAD"), cancellable = true)
-    private void renderBlocksAndOverlay(BlockPos pos, ChunkRenderDataSchematic data, BufferAllocatorCache buffers, Set<net.minecraft.client.render.BlockRenderLayer> usedLayers, Set<RenderLayer> renderedLayers, MatrixStack matrices, CallbackInfo ci) {
+    private void renderBlocksAndOverlay(BlockPos pos, ChunkRenderDataSchematic data, ChunkMeshDataSchematic meshData, ChunkRenderDispatcherBuffers buffers, Set<net.minecraft.client.render.BlockRenderLayer> usedLayers, Set<RenderLayer> renderedLayers, MatrixStack matrices, net.minecraft.client.render.chunk.ChunkOcclusionDataBuilder occlusionDataBuilder, CallbackInfo ci) {
         ClientPlayerEntity player = MinecraftClient.getInstance().player;
         ItemStack item = player != null ? player.getMainHandStack() : ItemStack.EMPTY;
         BlockState stateSchematic = this.schematicWorldView.getBlockState(pos);

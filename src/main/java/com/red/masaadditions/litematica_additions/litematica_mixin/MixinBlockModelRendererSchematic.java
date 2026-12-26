@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = BlockModelRendererSchematic.class, remap = false)
 public class MixinBlockModelRendererSchematic {
     @Inject(method = "shouldRenderModelSide", at = @At("RETURN"), cancellable = true)
-    private void shouldRenderModelSide(BlockRenderView worldIn, BlockState stateIn, BlockPos posIn, Direction side, BlockPos posIn2, CallbackInfoReturnable<Boolean> cir) {
+    private static void shouldRenderModelSide(BlockRenderView worldIn, BlockState stateIn, BlockPos posIn, Direction side, boolean isModelBlock, BlockPos posIn2, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue()) {
             return;
         }

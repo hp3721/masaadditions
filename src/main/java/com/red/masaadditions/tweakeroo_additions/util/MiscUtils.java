@@ -14,6 +14,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ShovelItem;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 
 import java.util.ArrayList;
 
@@ -64,8 +65,8 @@ public class MiscUtils {
         return ConfigsExtended.Disable.DISABLE_DRAGON_EGG_TELEPORTING.getBooleanValue() && block instanceof DragonEggBlock && !player.isSneaking();
     }
 
-    public static boolean handleUseBed(Block block, ClientWorld world) {
-        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && !world.getDimension().bedWorks();
+    public static boolean handleUseBed(Block block, ClientWorld world, BlockPos pos) {
+        return ConfigsExtended.Disable.DISABLE_BED_EXPLOSIONS.getBooleanValue() && block instanceof BedBlock && world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.BED_RULE_GAMEPLAY, pos).explodes();
     }
 
     public static boolean handleUseTools(Block block, Item heldItem) {

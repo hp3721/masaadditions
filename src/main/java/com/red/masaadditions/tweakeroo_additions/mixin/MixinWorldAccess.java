@@ -2,27 +2,23 @@ package com.red.masaadditions.tweakeroo_additions.mixin;
 
 import com.red.masaadditions.tweakeroo_additions.config.ConfigsExtended;
 import com.red.masaadditions.tweakeroo_additions.config.FeatureToggleExtended;
-import net.minecraft.world.LunarWorldView;
-import net.minecraft.world.RegistryWorldView;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldProperties;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.world.attribute.EnvironmentAttribute;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.attribute.WorldEnvironmentAttributeAccess;
+import net.minecraft.world.attribute.timeline.Timeline;
+import net.minecraft.world.attribute.timeline.TrackAttributeModification;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Mixin(value = WorldAccess.class, priority = 1001)
-public interface MixinWorldAccess extends RegistryWorldView, LunarWorldView {
-    @Shadow
-    WorldProperties getLevelProperties();
-
-    /**
-     * @author Red.#9015
-     * @reason Isn't possible to inject into interfaces. Overwrite shouldn't affect most other mods though.
-     */
-    @Overwrite()
-    default long getLunarTime() {
-        if (FeatureToggleExtended.TWEAK_OVERRIDE_SKY_TIME.getBooleanValue())
-            return ConfigsExtended.Generic.SKY_TIME_OVERRIDE.getIntegerValue();
-        return this.getLevelProperties().getTimeOfDay();
+@Mixin(WorldEnvironmentAttributeAccess.Builder.class)
+public class MixinWorldAccess {
+    @ModifyArg(method = "addModificationFromTimeline(Lnet/minecraft/registry/entry/RegistryEntry;Lnet/minecraft/world/attribute/EnvironmentAttribute;Ljava/util/function/LongSupplier;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/timeline/Timeline;getModification(Lnet/minecraft/world/attribute/EnvironmentAttribute;Ljava/util/function/LongSupplier;)Lnet/minecraft/world/attribute/timeline/TrackAttributeModification;"), index = 1)
+    private <Value> java.util.function.LongSupplier tweakSkyTime(EnvironmentAttribute<Value> attribute, java.util.function.LongSupplier original) {
+        if (attribute != EnvironmentAttributes.SUN_ANGLE_VISUAL && attribute != EnvironmentAttributes.MOON_ANGLE_VISUAL && attribute != EnvironmentAttributes.STAR_ANGLE_VISUAL && attribute != EnvironmentAttributes.MOON_PHASE_VISUAL) {
+            return original;
+        }
+        return () -> FeatureToggleExtended.TWEAK_OVERRIDE_SKY_TIME.getBooleanValue() && MinecraftClient.getInstance().isOnThread() ? ConfigsExtended.Generic.SKY_TIME_OVERRIDE.getIntegerValue() : original.getAsLong();
     }
 }
