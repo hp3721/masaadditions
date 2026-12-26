@@ -23,6 +23,6 @@ public class MixinItemFrameEntityRenderer {
 
     @Redirect(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/render/entity/state/ItemFrameEntityRenderState;invisible:Z"))
     private boolean disableItemFrameFrameRendering(ItemFrameEntityRenderState itemFrameEntityRenderState) {
-        return ConfigsExtended.Disable.DISABLE_ITEM_FRAME_FRAME_RENDERING.getBooleanValue() && !itemFrameEntity.contents.isEmpty() || itemFrameEntityRenderState.invisible;
+        return ConfigsExtended.Disable.DISABLE_ITEM_FRAME_FRAME_RENDERING.getBooleanValue() && (itemFrameEntity.mapId != null || !itemFrameEntity.itemRenderState.isEmpty()) || itemFrameEntityRenderState.invisible;
     }
 }
