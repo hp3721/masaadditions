@@ -18,6 +18,7 @@ import net.minecraft.network.message.ArgumentSignatureDataMap;
 import net.minecraft.network.message.LastSeenMessagesCollector;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.c2s.play.CommandExecutionC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -100,8 +101,7 @@ public class MixinClientPlayerInteractionManager {
                     for (int i = 0; i < commands.size() - 1; i++) {
                         player.networkHandler.sendCommand(commands.get(i));
                     }
-                    LastSeenMessagesCollector.LastSeenMessages lastSeenMessages = ((ClientPlayNetworkHandlerAccessor) player.networkHandler).getLastSeenMessagesCollector().collect();
-                    cir.setReturnValue(new CommandExecutionC2SPacket(commands.get(commands.size() - 1), Instant.now(), 0, ArgumentSignatureDataMap.EMPTY, lastSeenMessages.update()));
+                    cir.setReturnValue(new CommandExecutionC2SPacket(commands.get(commands.size() - 1)));
                 }
             }
             PlacementTweaks.replacementModeUseStack = null;

@@ -71,12 +71,12 @@ public class PlacementTweaks {
     public static List<String> getReplacementModeCommands(ItemStack stack, int sequenceId) {
         ClientWorld world = Objects.requireNonNull(MinecraftClient.getInstance().world);
         @SuppressWarnings("resource")
-        PendingUpdateManager pendingUpdateManager = ((MixinClientWorldAccessor) world).tweakermore_getPendingUpdateManager();
+        var pendingUpdateManager = ((MixinClientWorldAccessor) world).tweakermore_getPendingUpdateManager();
         var blockPosToPendingUpdate = ((MixinPendingUpdateManagerAccessor) pendingUpdateManager).getBlockPosToPendingUpdate();
 
         List<String> commands = new ArrayList<>();
 
-        NbtCompound blockEntityNbt = BlockItem.getBlockEntityNbt(stack);
+        NbtCompound blockEntityNbt = stack.get(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA) == null ? null : ((net.minecraft.component.type.NbtComponent) stack.getOrDefault(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA, net.minecraft.component.type.NbtComponent.DEFAULT)).getNbt();
         for (var entry : blockPosToPendingUpdate.long2ObjectEntrySet()) {
             int sequence = ((MixinPendingUpdateAccessor) entry.getValue()).getSequence();
             if (sequence != sequenceId) {
