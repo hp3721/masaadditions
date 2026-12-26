@@ -28,7 +28,6 @@
     "MixinItemFrameEntityRenderer",
     "MixinItemPlacementContextAccessor",
     "MixinKeyBindingAccessor",
-    "MixinLlamaEntity",
     "MixinMessageHandler",
     "MixinMinecraftClient",
     "MixinModelPredicateProviderRegistry",

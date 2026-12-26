@@ -26,7 +26,10 @@ public interface MixinEquipment {
             return;
         }
 
-        mc.interactionManager.clickSlot(user.playerScreenHandler.syncId, MiscUtils.getSlotNumberForEquipmentSlot(MobEntity.getPreferredEquipmentSlot(itemStack)), user.getInventory().selectedSlot, SlotActionType.SWAP, user);
+        int slot = MiscUtils.getSlotNumberForEquipmentSlot(MobEntity.getPreferredEquipmentSlot(itemStack));
+        if (slot < 0) return;
+
+        mc.interactionManager.clickSlot(user.playerScreenHandler.syncId, slot, user.getInventory().selectedSlot, SlotActionType.SWAP, user);
         cir.setReturnValue(TypedActionResult.success(itemStack, world.isClient()));
     }
 }
