@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(StuckArrowsFeatureRenderer.class)
 public abstract class MixinStuckArrowsFeatureRenderer {
-    @Inject(method = "renderObject", at = @At("HEAD"), cancellable = true)
-    private void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, Entity entity, float directionX, float directionY, float directionZ, float tickDelta, CallbackInfo ci) {
+    @Inject(method = "getObjectCount", at = @At("HEAD"), cancellable = true)
+    private void render(net.minecraft.client.render.entity.state.PlayerEntityRenderState state, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
         if (ConfigsExtended.Disable.DISABLE_STUCK_ARROWS_RENDERING.getBooleanValue())
-            ci.cancel();
+            cir.setReturnValue(0);
     }
 }

@@ -96,7 +96,7 @@ public class MixinClientPlayerInteractionManager {
                 List<String> commands = PlacementTweaks.getReplacementModeCommands(PlacementTweaks.replacementModeUseStack, sequence);
                 if (commands.isEmpty()) {
                     // return some noop packet
-                    cir.setReturnValue(new PlayerMoveC2SPacket.OnGroundOnly(player.isOnGround()));
+                    cir.setReturnValue(new PlayerMoveC2SPacket.OnGroundOnly(player.isOnGround(), player.horizontalCollision));
                 } else {
                     for (int i = 0; i < commands.size() - 1; i++) {
                         player.networkHandler.sendCommand(commands.get(i));

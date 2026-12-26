@@ -62,7 +62,7 @@ public class PlacementTweaks {
     private static Block getBlockFromName(String name) {
         try {
             Identifier identifier = Identifier.of(name);
-            return Registries.BLOCK.getOrEmpty(identifier).orElse(null);
+            return Registries.BLOCK.getOptionalValue(identifier).orElse(null);
         } catch (Exception e) {
             return null;
         }

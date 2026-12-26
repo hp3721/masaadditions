@@ -12,10 +12,6 @@ import java.util.Set;
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.endsWith(".MixinExplosionCarpet")) {
-            return FabricLoader.getInstance().isModLoaded("carpet");
-        }
-
         return FabricLoader.getInstance().isModLoaded("tweakeroo");
     }
 
