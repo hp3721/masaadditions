@@ -12,7 +12,7 @@ import fi.dy.masa.malilib.hotkeys.KeyCallbackToggleBooleanConfigWithMessage;
 import fi.dy.masa.malilib.interfaces.IValueChangeCallback;
 import fi.dy.masa.malilib.util.InfoUtils;
 import fi.dy.masa.malilib.util.StringUtils;
-import fi.dy.masa.tweakeroo.util.RayTraceUtils;
+import fi.dy.masa.malilib.util.game.RayTraceUtils;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
@@ -42,9 +42,9 @@ public class Callbacks {
         private void blinkDriveTeleport(boolean maintainY) {
             if (this.mc.player.isCreative()) {
                 Entity entity = fi.dy.masa.malilib.util.EntityUtils.getCameraEntity();
-                HitResult trace = RayTraceUtils.getRayTraceFromEntity(this.mc.world, entity, true, this.mc.options.getClampedViewDistance() * 16 + 200);
+                HitResult trace = RayTraceUtils.getRayTraceFromEntity(this.mc.world, entity, net.minecraft.world.RaycastContext.FluidHandling.SOURCE_ONLY, true, this.mc.options.getClampedViewDistance() * 16 + 200);
 
-                if (trace.getType() != HitResult.Type.MISS) {
+                if (trace != null && trace.getType() != HitResult.Type.MISS) {
                     Vec3d pos = trace.getPos();
                     if (trace.getType() == HitResult.Type.BLOCK) {
                         pos = adjustPositionToSideOfEntity(pos, this.mc.player, ((BlockHitResult) trace).getSide());

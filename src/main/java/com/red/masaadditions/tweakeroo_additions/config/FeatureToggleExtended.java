@@ -40,6 +40,7 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
     private final boolean defaultValueBoolean;
     private final boolean singlePlayer;
     private boolean valueBoolean;
+    private boolean dirty;
     private IValueChangeCallback<IConfigBoolean> callback;
 
     FeatureToggleExtended(String name, boolean defaultValue, String defaultHotkey, String comment) {
@@ -193,6 +194,29 @@ public enum FeatureToggleExtended implements IHotkeyTogglable, IConfigNotifiable
     @Override
     public boolean isModified(String newValue) {
         return Boolean.parseBoolean(newValue) != this.defaultValueBoolean;
+    }
+
+    @Override
+    public boolean isDirty() {
+        return this.dirty;
+    }
+
+    @Override
+    public void markDirty() {
+        this.dirty = true;
+    }
+
+    @Override
+    public void markClean() {
+        this.dirty = false;
+    }
+
+    @Override
+    public void checkIfClean() {
+        if (this.isDirty()) {
+            this.markClean();
+            this.onValueChanged();
+        }
     }
 
     @Override

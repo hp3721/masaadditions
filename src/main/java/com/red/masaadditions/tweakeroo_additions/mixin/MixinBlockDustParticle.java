@@ -2,7 +2,7 @@ package com.red.masaadditions.tweakeroo_additions.mixin;
 
 import com.red.masaadditions.tweakeroo_additions.config.FeatureToggleExtended;
 import net.minecraft.client.particle.BlockDustParticle;
-import net.minecraft.client.particle.SpriteBillboardParticle;
+import net.minecraft.client.particle.BillboardParticle;
 import net.minecraft.client.world.ClientWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BlockDustParticle.class)
-public abstract class MixinBlockDustParticle extends SpriteBillboardParticle {
+public abstract class MixinBlockDustParticle extends BillboardParticle {
     protected MixinBlockDustParticle(ClientWorld worldIn, double posXIn, double posYIn, double posZIn) {
-        super(worldIn, posXIn, posYIn, posZIn);
+        super(worldIn, posXIn, posYIn, posZIn, null);
     }
 
     // From UsefulMod by nessie

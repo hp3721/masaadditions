@@ -34,7 +34,7 @@ public class PlacementTweaks {
 
     public static boolean onProcessLeftClickBlock(BlockPos pos) {
         PlayerEntity player = MinecraftClient.getInstance().player;
-        return ConfigsExtended.Disable.DISABLE_DRAGON_EGG_TELEPORTING.getBooleanValue() && player != null && !player.isCreative() && player.getWorld().getBlockState(pos).getBlock() instanceof DragonEggBlock;
+        return ConfigsExtended.Disable.DISABLE_DRAGON_EGG_TELEPORTING.getBooleanValue() && player != null && !player.isCreative() && player.getEntityWorld().getBlockState(pos).getBlock() instanceof DragonEggBlock;
     }
 
     public static boolean isPositionDisallowedByPerimeterOutlineList(BlockPos pos) {
@@ -76,7 +76,7 @@ public class PlacementTweaks {
 
         List<String> commands = new ArrayList<>();
 
-        NbtCompound blockEntityNbt = stack.get(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA) == null ? null : ((net.minecraft.component.type.NbtComponent) stack.getOrDefault(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA, net.minecraft.component.type.NbtComponent.DEFAULT)).getNbt();
+        NbtCompound blockEntityNbt = stack.get(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA) == null ? null : stack.get(net.minecraft.component.DataComponentTypes.BLOCK_ENTITY_DATA).copyNbtWithoutId();
         for (var entry : blockPosToPendingUpdate.long2ObjectEntrySet()) {
             int sequence = ((MixinPendingUpdateAccessor) entry.getValue()).getSequence();
             if (sequence != sequenceId) {

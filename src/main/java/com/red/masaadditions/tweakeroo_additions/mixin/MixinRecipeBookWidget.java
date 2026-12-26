@@ -19,8 +19,8 @@ public abstract class MixinRecipeBookWidget {
     // From UsefulMod by nessie
     @Inject(method = "refreshInputs", at = @At("RETURN"))
     private void refreshInputs(CallbackInfo ci) {
-        if (ConfigsExtended.Generic.CLICK_RECIPE_CRAFT.getBooleanValue() && Screen.hasControlDown() && Screen.hasShiftDown()) {
-            client.interactionManager.clickSlot(client.player.currentScreenHandler.syncId, 0, 1, Screen.hasAltDown() ? SlotActionType.THROW : SlotActionType.QUICK_MOVE, client.player);
+        if (ConfigsExtended.Generic.CLICK_RECIPE_CRAFT.getBooleanValue() && client.isCtrlPressed() && client.isShiftPressed()) {
+            client.interactionManager.clickSlot(client.player.currentScreenHandler.syncId, 0, 1, client.isAltPressed() ? SlotActionType.THROW : SlotActionType.QUICK_MOVE, client.player);
         }
     }
 }

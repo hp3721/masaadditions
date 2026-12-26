@@ -112,34 +112,34 @@ public abstract class GuiFileImportBase extends GuiSchematicBrowserBase implemen
     }
 
     @Override
-    public boolean onMouseClicked(int mouseX, int mouseY, int mouseButton) {
-        if (this.textField.mouseClicked(mouseX, mouseY, mouseButton)) {
+    public boolean onMouseClicked(net.minecraft.client.gui.Click click, boolean consumed) {
+        if (this.textField.mouseClicked(click, consumed)) {
             return true;
         }
 
-        return super.onMouseClicked(mouseX, mouseY, mouseButton);
+        return super.onMouseClicked(click, consumed);
     }
 
     @Override
-    public boolean onKeyTyped(int keyCode, int scanCode, int modifiers) {
-        if (this.textField.keyPressed(keyCode, scanCode, modifiers)) {
+    public boolean onKeyTyped(net.minecraft.client.input.KeyInput keyInput) {
+        if (this.textField.keyPressed(keyInput)) {
             this.getListWidget().clearSelection();
             return true;
-        } else if (keyCode == KeyCodes.KEY_TAB) {
+        } else if (keyInput.getKeycode() == KeyCodes.KEY_TAB) {
             this.textField.setFocused(!this.textField.isFocused());
             return true;
         }
 
-        return super.onKeyTyped(keyCode, scanCode, modifiers);
+        return super.onKeyTyped(keyInput);
     }
 
     @Override
-    public boolean onCharTyped(char charIn, int modifiers) {
-        if (this.textField.charTyped(charIn, modifiers)) {
+    public boolean onCharTyped(net.minecraft.client.input.CharInput charInput) {
+        if (this.textField.charTyped(charInput)) {
             this.getListWidget().clearSelection();
             return true;
         }
 
-        return super.onCharTyped(charIn, modifiers);
+        return super.onCharTyped(charInput);
     }
 }
