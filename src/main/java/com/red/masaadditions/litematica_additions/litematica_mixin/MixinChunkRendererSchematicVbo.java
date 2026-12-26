@@ -28,7 +28,7 @@ public class MixinChunkRendererSchematicVbo {
     protected ChunkCacheSchematic schematicWorldView;
 
     @Inject(method = "renderBlocksAndOverlay", at = @At("HEAD"), cancellable = true)
-    private void renderBlocksAndOverlay(BlockPos pos, ChunkRenderDataSchematic data, BufferAllocatorCache buffers, Set<RenderLayer> usedLayers, MatrixStack matrices, CallbackInfo ci) {
+    private void renderBlocksAndOverlay(BlockPos pos, ChunkRenderDataSchematic data, BufferAllocatorCache buffers, Set<net.minecraft.client.render.BlockRenderLayer> usedLayers, Set<RenderLayer> renderedLayers, MatrixStack matrices, CallbackInfo ci) {
         ClientPlayerEntity player = MinecraftClient.getInstance().player;
         ItemStack item = player != null ? player.getMainHandStack() : ItemStack.EMPTY;
         BlockState stateSchematic = this.schematicWorldView.getBlockState(pos);

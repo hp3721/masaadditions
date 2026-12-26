@@ -59,7 +59,7 @@ public class MixinClientPlayerInteractionManager {
     @Inject(method = "attackEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;attack(Lnet/minecraft/entity/Entity;)V"))
     private void onAttackEntity1(PlayerEntity player, Entity target, CallbackInfo ci) {
         if (FeatureToggleExtended.TWEAK_ONE_HIT_KILL.getBooleanValue() && player.isCreative() && target instanceof LivingEntity && ((LivingEntity) target).getHealth() > 0f) {
-            ((ClientPlayerEntity) player).networkHandler.sendCommand(String.format("kill %s", target.getUuidAsString()));
+            ((ClientPlayerEntity) player).networkHandler.sendChatCommand(String.format("kill %s", target.getUuidAsString()));
         }
     }
 
@@ -99,7 +99,7 @@ public class MixinClientPlayerInteractionManager {
                     cir.setReturnValue(new PlayerMoveC2SPacket.OnGroundOnly(player.isOnGround(), player.horizontalCollision));
                 } else {
                     for (int i = 0; i < commands.size() - 1; i++) {
-                        player.networkHandler.sendCommand(commands.get(i));
+                        player.networkHandler.sendChatCommand(commands.get(i));
                     }
                     cir.setReturnValue(new CommandExecutionC2SPacket(commands.get(commands.size() - 1)));
                 }
